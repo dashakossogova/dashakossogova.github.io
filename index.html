@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дальше с Дашей</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Manrope:wght@400;600;800&family=Caveat:wght@600&display=swap">
+<style>
+/* VOICE: спокойная экспертность — коротко, честно, на «ты», без жаргона и громких обещаний
+   IDEA: от «здесь меня не знают» к ясному плану — страница читается как консультация по шагам
+   PICTURE: живые фото Даши (портрет, кафе, море) рядом с текстом, как в журнале
+   COLOUR and TYPE: сливки, лён, небо, тёмно-синий текст, вино — единственный акцент; Playfair курсив + Manrope + Caveat только для подписи
+   LAYOUT: интро с портретом → для кого → запросы → 4 шага → форматы с записью → отличие → результат → доверие → связь */
+:root{color-scheme:light dark;
+  --bg:light-dark(#FBF7F0,#131A2B);--ink:light-dark(#1D2C4C,#F3EEE4);--soft:light-dark(#4F5B75,#B8C2D6);
+  --linen:light-dark(#ECE3D5,#1D2640);--sky:light-dark(#D5E4EF,#22304F);--wine:light-dark(#7A2434,#E29AA7);
+  --line:light-dark(#D9CFBF,#33405F);--card:light-dark(#FFFFFF,#18203A);--W:#7A2434;--C:#FBF7F0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(48px,8vw,104px) max(5vw,16px)}
+.in{max-width:1100px;margin:0 auto}.narrow{max-width:720px}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:500;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5.6vw,60px)}
+h2{font-size:clamp(30px,4.2vw,44px);margin-bottom:22px}
+h3{font-size:clamp(21px,2.2vw,25px);margin-bottom:10px}
+p{margin:0 0 14px}
+.eyebrow{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--wine);margin-bottom:14px;display:block}
+.lead{font-size:clamp(18px,1.9vw,20px)}
+.muted{color:var(--soft)}
+.hand{font-family:Caveat,cursive;font-size:30px;line-height:1.1;color:var(--wine)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;background:var(--W);color:var(--C);font-weight:800;text-decoration:none;border-radius:4px}
+.btn:hover{filter:brightness(1.12)}
+.btn.line{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+a:focus-visible{outline:3px solid var(--wine);outline-offset:3px}
+mark{background:none;color:var(--wine);font-weight:800}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.alt{background:var(--linen)}
+.sky{background:var(--sky)}
+.pic{display:block;width:100%;object-fit:cover;border-radius:4px}
+/* polaroids with tape */
+.pola{position:relative;margin:0;background:#FFFEFB;padding:14px 14px 0;border-radius:2px;box-shadow:0 18px 40px rgb(29 44 76 / .18),0 2px 6px rgb(29 44 76 / .10);transform:rotate(var(--r,-2deg));transition:transform .35s ease}
+.pola:hover{transform:rotate(0deg) translateY(-4px)}
+.pola img{display:block;width:100%;object-fit:cover;border-radius:0}
+.pola figcaption{font-family:Caveat,cursive;font-size:27px;line-height:1.1;color:#1D2C4C;text-align:center;padding:12px 8px 16px;min-height:58px}
+.pola::before,.pola::after{content:"";position:absolute;width:120px;height:32px;background:rgb(213 228 239 / .82);box-shadow:0 1px 3px rgb(29 44 76 / .12);clip-path:polygon(0 8%,6% 0,12% 10%,18% 0,24% 8%,30% 0,36% 10%,42% 0,48% 8%,54% 0,60% 10%,66% 0,72% 8%,78% 0,84% 10%,90% 0,96% 8%,100% 0,100% 92%,94% 100%,88% 90%,82% 100%,76% 92%,70% 100%,64% 90%,58% 100%,52% 92%,46% 100%,40% 90%,34% 100%,28% 92%,22% 100%,16% 90%,10% 100%,4% 92%,0 100%);z-index:2}
+.pola::before{top:-15px;left:50%;transform:translateX(-50%) rotate(-3deg)}
+.pola::after{display:none}
+.pola.corners::before{left:-28px;top:16px;transform:rotate(-40deg)}
+.pola.corners::after{display:block;right:-28px;top:16px;transform:rotate(40deg)}
+.pola.wine-tape::before,.pola.wine-tape::after{background:rgb(122 36 52 / .55)}
+.pola.linen-tape::before,.pola.linen-tape::after{background:rgb(236 227 213 / .9)}
+/* intro */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero h1{margin-bottom:24px}
+.frame{position:relative}
+.frame .pic{aspect-ratio:4/5}
+.frame .note{position:absolute;left:-26px;bottom:44px;z-index:3;margin:0;transform:rotate(-3deg);background:var(--card);border:1px solid var(--line);padding:12px 18px;max-width:250px;box-shadow:0 10px 28px rgb(29 44 76 / .12)}
+.frame .note b{display:block;font-size:15px}
+.frame .note span{font-size:14px;color:var(--soft)}
+/* for whom */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.quotes{list-style:none;margin:0 0 30px;padding:0;display:grid;gap:14px}
+.quotes li{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:19px;line-height:1.45;border-left:3px solid var(--wine);padding-left:18px}
+.want{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.want li{background:var(--card);border-radius:4px;padding:16px 18px 16px 48px;position:relative}
+.want li::before{content:"→";position:absolute;left:18px;top:15px;color:var(--wine);font-weight:800}
+.side-pic .pic{aspect-ratio:5/6}
+
+/* requests */
+.types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.type{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:clamp(22px,3vw,32px);display:flex;flex-direction:column}
+.type .n{font-family:'Playfair Display',serif;font-style:italic;font-size:44px;line-height:1;color:var(--wine);margin-bottom:10px}
+.type .pain{color:var(--soft)}
+.type .lbl{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin:6px 0 4px}
+.type .feel{margin-top:auto;padding-top:14px;border-top:1px dashed var(--line);font-family:Caveat,cursive;font-size:26px;line-height:1.15;color:var(--wine)}
+/* steps */
+.steps-wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:clamp(28px,5vw,64px);align-items:start}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:26px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 18px}
+.steps li::before{content:counter(s);grid-row:span 2;width:56px;height:56px;border-radius:50%;border:2px solid var(--wine);color:var(--wine);display:grid;place-items:center;font-family:'Playfair Display',serif;font-style:italic;font-size:26px}
+.steps b{display:block;font-size:19px;line-height:1.35;margin-bottom:6px}
+.steps p{margin:0}
+/* formats */
+.formats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.f{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:clamp(24px,3vw,34px);display:flex;flex-direction:column}
+.f.main{border:2px solid var(--wine)}
+.f .tag{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--wine);margin-bottom:8px}
+.f .dur{font-weight:800;margin-bottom:10px}
+.f .price{margin-top:auto;border-top:1px dashed var(--line);padding-top:14px;font-size:15px;color:var(--soft)}
+.f .btn{width:100%;margin-top:auto}
+.f > p:not(.dur){margin-bottom:22px}
+/* difference */
+.diff3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.diff3 div{border-top:2px solid var(--ink);padding-top:16px}
+.example{margin-top:36px;background:var(--W);color:var(--C);border-radius:4px;padding:clamp(24px,4vw,40px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,48px);align-items:center}
+.example h3{color:var(--C);margin:0}
+.example p{margin:0 0 10px}.example p:last-child{margin:0}
+/* result */
+.result{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.result li{background:var(--card);border-radius:4px;padding:24px}
+.result b{display:block;font-family:'Playfair Display',serif;font-style:italic;font-weight:500;font-size:22px;line-height:1.25;margin-bottom:8px;color:var(--wine)}
+.quote{margin-top:30px;font-size:19px;border-left:3px solid var(--wine);padding-left:20px;max-width:760px}
+/* trust */
+.trust{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,5vw,64px);align-items:center}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 30px;margin:8px 0 26px}
+.nums b{display:block;font-family:'Playfair Display',serif;font-style:italic;font-weight:500;font-size:clamp(40px,5vw,54px);line-height:1;color:var(--wine)}
+.nums span{font-size:15px;color:var(--soft)}
+.brands{font-weight:800;letter-spacing:.04em;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:24px}
+.trust .pic{aspect-ratio:1/1}
+.trust .pola{max-width:400px;justify-self:center}
+/* contact */
+/* photo backgrounds (no people) */
+.bgsky{position:relative;isolation:isolate;overflow:hidden;background:var(--sky)}
+.bgsky::before{content:"";position:absolute;inset:-12px;z-index:-1;background:url(img/bg-sky.jpg) center 35%/cover;filter:blur(2px) saturate(1.05)}
+.glass{background:light-dark(rgb(251 247 240 / .93),rgb(19 26 43 / .92));padding:clamp(26px,4vw,48px);border-radius:4px;box-shadow:0 20px 50px rgb(29 44 76 / .18)}
+.lemon-side{position:relative;overflow:hidden}
+.lemon-side::after{content:"";position:absolute;top:0;right:0;bottom:0;width:36%;background:url(img/bg-lemon.jpg) center 40%/cover}
+.contact{position:relative;isolation:isolate;overflow:hidden}
+.contact::before{content:"";position:absolute;top:0;right:0;bottom:0;width:44%;z-index:-2;background:url(img/bg-coffee.jpg) center 55%/cover}
+.contact::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#7A2434 0%,#7A2434 56%,rgb(122 36 52 / 0) 74%)}
+.contact{background:var(--W);color:var(--C)}
+.contact h2{color:var(--C)}
+.contact .btn{background:var(--C);color:#7A2434}
+.contact .cgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(28px,5vw,64px);align-items:center}
+.contact .pic{aspect-ratio:4/5}
+.contact .pola{max-width:340px;margin-left:auto}
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--soft);text-align:center}
+@media(max-width:820px){
+  .hero,.split,.types,.steps-wrap,.formats,.diff3,.example,.result,.trust,.contact .cgrid{grid-template-columns:minmax(0,1fr)}
+  .frame{max-width:420px}.frame .note{left:-6px}
+  .side-pic{max-width:420px}
+  .lemon-side{padding-top:300px}.lemon-side::after{width:100%;height:260px;bottom:auto}
+  .contact{padding-top:300px}.contact::before{width:100%;height:260px;bottom:auto}.contact::after{background:linear-gradient(180deg,rgb(122 36 52 / 0) 0,rgb(122 36 52 / 0) 200px,#7A2434 260px)}
+  .trust .pola{max-width:340px;justify-self:start}
+  .contact .pola{margin-left:8px;max-width:300px}
+}
+</style>
+</head>
+<body>
+
+<section class="band">
+  <div class="in hero">
+    <div>
+      <span class="eyebrow">Даша Косогова · Маркетинг с акцентом</span>
+      <h1>Найду твою суперсилу в Европе — и помогу о ней рассказать</h1>
+      <p class="lead">Мои клиентки переехали в Европу и начали работать на себя: так сложились обстоятельства или они давно этого хотели. Опыт у них есть, они начинают не с нуля. Но здесь всё оказалось сложнее: то, что работало дома, само не переносится. Они стараются, делают вроде бы всё правильно, а клиентов мало.</p>
+      <p class="lead">Я помогаю найти <mark>суперсилу в Европе и рассказать о ней так, чтобы её поняли и оценили люди в новой стране.</mark> Чтобы твоё дело не зависело от одной страны или одного круга знакомых.</p>
+      <div class="row">
+        <a class="btn" href="#formats">Записаться</a>
+        <a class="btn line" href="#how">Как я помогаю</a>
+      </div>
+    </div>
+    <div class="frame">
+      <figure class="pola" style="--r:2deg"><img class="pic" src="img/dasha-portrait.jpg" alt="Даша Косогова в полосатом джемпере, рука у щеки, улыбается"><figcaption>Привет, я Даша!</figcaption></figure>
+      <p class="note"><b>15 лет в маркетинге</b><span>Lufthansa · TUI · 16 рынков · 2 эмиграции</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="for">
+  <div class="in split">
+    <div>
+      <span class="eyebrow">Для кого</span>
+      <h2>Для тех, кто начинает заново в Европе</h2>
+      <p class="lead">Для русскоязычных женщин-профессионалов, которые недавно переехали в Европу и только начинают или уже работают на себя — одни или с парой помощников.</p>
+      <p style="font-weight:800;margin-top:26px">Тебе знакомо?</p>
+      <ul class="quotes">
+        <li>«Я суперспециалист, у меня много опыта, на родине меня знали и ценили. А здесь почему-то не получается на этом зарабатывать».</li>
+        <li>«Сарафанное радио, которое работало дома, здесь не работает. А как искать клиентов?»</li>
+        <li>«Я хожу от одного специалиста к другому, плачу за курсы и консультации, а вопросов в голове всё больше. И с чего начать, так и не понимаю».</li>
+      </ul>
+      <h3>Чего ты хочешь</h3>
+      <ul class="want">
+        <li>Зарабатывать на том, что ты действительно умеешь, и не зависеть от одной страны или одного круга людей.</li>
+        <li>Снова чувствовать, что твой опыт видят и готовы за него платить.</li>
+      </ul>
+    </div>
+    <figure class="side-pic pola corners" style="--r:-2.5deg">
+      <img class="pic" src="img/dasha-cafe.jpg" alt="Даша в кафе за столиком с кофе, рука у щеки">
+      <figcaption>Приходи с вопросом, как на кофе. Уйдёшь с планом.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in">
+    <span class="eyebrow">Запросы</span>
+    <h2>С чем ко мне приходят</h2>
+    <div class="types">
+      <article class="type">
+        <span class="n">1</span>
+        <h3>«Я в эмиграции и теперь работаю на себя»</h3>
+        <p class="pain">Дома ты работала по найму. Здесь диплом не признают, языка пока не хватает, в местную компанию не берут. Или ты давно мечтала о своём деле, и теперь самое время.</p>
+        <p class="lbl">Что изменится</p>
+        <p>Ты увидишь, какая часть твоего опыта — твоя суперсила здесь, кому она нужна и в каком виде её предлагать. И сделаешь первые шаги к первым клиентам.</p>
+        <p class="feel">«Я знаю, с чего начать. Это мой шанс»</p>
+      </article>
+      <article class="type">
+        <span class="n">2</span>
+        <h3>«Сделала цифровой продукт, но как его продать, не знаю»</h3>
+        <p class="pain">Курс, приложение, программа. Instagram заведён, ты публикуешь и пробуешь всё подряд.</p>
+        <p class="lbl">Что изменится</p>
+        <p>Ты поймёшь, чем твой продукт сильнее других и для кого, и получишь понятный список следующих шагов.</p>
+        <p class="feel">«Вместо хаоса — понятный план»</p>
+      </article>
+      <article class="type">
+        <span class="n">3</span>
+        <h3>«На родине не было проблем с клиентами, а здесь их всё меньше»</h3>
+        <p class="pain">Клиентов из прежней страны становится всё меньше, а местные не приходят.</p>
+        <p class="lbl">Что изменится</p>
+        <p>Ты поймёшь, к каким новым клиентам идти со своей суперсилой, как и где им о ней рассказать — чтобы клиенты приходили не случайно.</p>
+        <p class="feel">«Теперь понимаю, с чего начать и куда двигаться»</p>
+      </article>
+      <article class="type">
+        <span class="n">4</span>
+        <h3>«Дома я зарабатывала нормально, а здесь страшно назвать свою цену»</h3>
+        <p class="pain">Здесь тебя пока никто не знает, и ты берёшь дешевле, чем стоишь.</p>
+        <p class="lbl">Что изменится</p>
+        <p>Ты найдёшь слова, которые здесь объясняют твою суперсилу и пользу, и сможешь назвать свою цену спокойно.</p>
+        <p class="feel">«Мой опыт снова ценят»</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band bgsky" id="how">
+  <div class="in steps-wrap">
+    <div class="glass">
+      <span class="eyebrow">Метод</span>
+      <h2>Как я помогаю: четыре шага</h2>
+      <ol class="steps">
+        <li><b>Находим твою суперсилу в Европе</b><p>Выясняем, за что клиенты выбирали тебя дома, в чём ты сильнее других и кому это нужно здесь. Проверяем, сходится ли то, что ты предлагаешь, с тем, что ты действительно умеешь и можешь показать. Решаем, что из прошлого опыта работает и здесь, а о чём нужно рассказать по-новому.</p></li>
+        <li><b>Формулируем её коротко и понятно для новых клиентов</b><p>Немцы, испанцы и итальянцы выбирают по-разному. Одним важны факты и гарантии, другим — личное знакомство и доверие. Подбираем слова, примеры и цену под твою страну и твоего клиента.</p></li>
+        <li><b>Находим, где искать новых клиентов</b><p>Не везде сразу, а в двух-трёх местах, где твой клиент на самом деле ищет и выбирает: Instagram, Google, сайт, рекомендации, LinkedIn, WhatsApp. Пробуем, смотрим, что работает, и усиливаем это.</p></li>
+        <li><b>Работаем вместе над твоим продвижением</b><p>Сайт, план публикаций, LinkedIn, Instagram — всё вытекает из ясного понимания твоей суперсилы. Отдельные задачи я могу взять на себя как проект.</p></li>
+      </ol>
+    </div>
+    <div aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="band" id="formats">
+  <div class="in">
+    <span class="eyebrow">Дальше с Дашей</span>
+    <h2>Форматы работы</h2>
+    <p class="lead narrow">Выбери, с чего начать. Записаться можно в Instagram: напиши пару слов о себе и о своём вопросе — я отвечу лично.</p>
+    <div class="formats">
+      <article class="f main">
+        <span class="tag">Дальше с Дашей · Чертёж</span>
+        <h3>Разовая стратегическая консультация</h3>
+        <p class="dur">1 встреча · анкета до · письменные рекомендации после</p>
+        <p>Одна встреча по одному твоему вопросу. Например: продаёт ли твой профиль или сайт. Перед встречей короткая анкета, после — письменные рекомендации.</p>
+        <a class="btn" href="https://ig.me/m/dashakossogova_marketing">Записаться</a>
+      </article>
+      <article class="f">
+        <span class="tag">Дальше с Дашей · Фундамент</span>
+        <h3>Стратегический спринт на месяц</h3>
+        <p class="dur">4 встречи</p>
+        <p>Понимаем, кому и что продавать здесь, и выходим к людям с конкретным предложением.</p>
+        <a class="btn" href="https://ig.me/m/dashakossogova_marketing">Записаться</a>
+      </article>
+      <article class="f">
+        <span class="tag">Дальше с Дашей · Свой дом</span>
+        <h3>Сопровождение 12 недель</h3>
+        <p class="dur">Встреча раз в неделю</p>
+        <p>Шаг за шагом выстраиваем поиск клиентов на новом рынке — до первых разговоров с ними.</p>
+        <a class="btn" href="https://ig.me/m/dashakossogova_marketing">Записаться</a>
+      </article>
+      <article class="f">
+        <span class="tag">Проекты</span>
+        <h3>Отдельные задачи по продвижению</h3>
+        <p class="dur">По договорённости</p>
+        <p>Сайт, тексты, план публикаций. Беру задачу на себя и делаю её из ясного понимания твоей суперсилы.</p>
+        <a class="btn line" href="https://ig.me/m/dashakossogova_marketing">Обсудить проект</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="in">
+    <span class="eyebrow">Отличие</span>
+    <h2>Что я могу, чего не могут другие эксперты</h2>
+    <p class="lead narrow"><b>Я понимаю и тебя, и твоего будущего клиента.</b></p>
+    <div class="diff3">
+      <div><h3>Тебя</h3><p>Я родилась в России, в 18 лет переехала в Германию, а в 47 — в Испанию. Я на 100 % знаю, каково начинать заново. Знаю, как мы социализированы, как работает наша психология, почему и когда мы покупаем или не покупаем.</p></div>
+      <div><h3>Твоего клиента</h3><p>25 лет я жила и работала в Германии, 2 года в Италии и 2 года в Испании. Делала международный маркетинг для разных стран Европы — от туризма и медицины до технологий. Я знаю, как здесь выбирают и почему начинают или не начинают покупать.</p></div>
+      <div><h3>Всю картину</h3><p>Я маркетолог-стратег с 15-летним стажем и системным подходом. Моя суперсила — видеть ясность там, где всё меняется и кажется хаосом. Трижды строила маркетинг с нуля в разных компаниях. А ещё я ментор и коуч.</p></div>
+    </div>
+    <div class="example">
+      <h3>Пример: «Цену напишу в личку»</h3>
+      <div>
+        <p><b>Немец</b>, скорее всего, подумает: «Скрывает цену — значит, дорого или несерьёзно».</p>
+        <p><b>Испанец</b> попробует найти твой WhatsApp и сразу узнать цену.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in">
+    <span class="eyebrow">Результат</span>
+    <h2>После работы со мной у тебя появится</h2>
+    <ul class="result">
+      <li><b>Ясность, ответы и план действий</b>а не ещё больше хаоса в голове.</li>
+      <li><b>Понимание, что отличает тебя</b>от похожих услуг, продуктов и экспертов в твоей нише — на основе твоего реального опыта. Сегодня многие пишут о себе с помощью ИИ, и всё звучит одинаково.</li>
+      <li><b>Знание, как продавать на разных европейских рынках</b>Европа — не одна страна: везде свои правила, законы и способы продавать.</li>
+      <li><b>Крепкий стратегический фундамент</b>как у дома. Строить «этажи» дальше — одно удовольствие, а не риск.</li>
+    </ul>
+    <p class="quote">Я стратег и смотрю на твоё дело целиком, а не на отдельные каналы или отдельную рекламу. Если я вижу несоответствия, мы о них говорим.</p>
+  </div>
+</section>
+
+<section class="band alt lemon-side">
+  <div class="in trust">
+    <div>
+      <span class="eyebrow">Опыт</span>
+      <h2>Почему мне можно доверять</h2>
+      <div class="nums">
+        <div><b>16</b><span>стран, для которых я делала маркетинг</span></div>
+        <div><b>15</b><span>лет в маркетинге</span></div>
+        <div><b>5</b><span>языков, на которых говорю</span></div>
+        <div><b>3</b><span>страны, в которых жила</span></div>
+      </div>
+      <p class="brands">Lufthansa · TUI · Hyatt · Rocco Forte · стартапы</p>
+      <p class="lead"><b>А ещё — доверяй, но проверяй.</b> Свой блог я строю с нуля, у всех на глазах. Он станет моим самым ярким кейсом.</p>
+    </div>
+    <div aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="in cgrid">
+    <div>
+      <h2>Начнём с чертежа?</h2>
+      <p class="lead">Напиши мне в Instagram пару слов о себе и своём вопросе. Я отвечу лично — без ботов и автоответов.</p>
+      <div class="row"><a class="btn" href="https://ig.me/m/dashakossogova_marketing">Написать Даше в Instagram</a></div>
+      <p style="margin-top:16px;font-weight:800">@dashakossogova_marketing</p>
+      <p class="hand" style="color:var(--C);margin-top:18px">Скажу как есть — и помогу это исправить</p>
+    </div>
+    <div aria-hidden="true"></div>
+  </div>
+</section>
+
+<footer>Даша Косогова · Маркетинг с акцентом · Валенсия</footer>
+
+</body>
+</html>
