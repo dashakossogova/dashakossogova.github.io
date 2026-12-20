@@ -18,7 +18,7 @@
   --line:light-dark(#D9CFBF,#33405F);--card:light-dark(#FFFFFF,#18203A);--W:#7A2434;--C:#FBF7F0}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Manrope,system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(48px,8vw,104px) max(5vw,16px)}
 .in{max-width:1100px;margin:0 auto}.narrow{max-width:720px}
@@ -195,6 +195,29 @@ dialog.book::backdrop{background:rgb(29 44 76 / .55)}
 @media(max-width:820px){.ikigai{grid-template-columns:repeat(2,minmax(0,1fr))}.about-top{grid-template-columns:minmax(0,1fr)}.about-top .pola{max-width:320px}}
 .want-col{align-self:end}
 @media(min-width:821px){.want-col{padding-bottom:30px}}
+.ikigai-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:center;margin:26px 0 30px}
+.ikigai-svg{width:100%;max-width:440px;height:auto;justify-self:center}
+.ik-c circle{fill-opacity:.2;stroke-opacity:.55;stroke-width:1.5}
+.ik-l text{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:22px;fill:#1D2C4C;text-anchor:middle}
+.ik-core{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:21px;fill:#FBF7F0;text-anchor:middle}
+.ikigai-wrap .ikigai{grid-template-columns:minmax(0,1fr);margin:0;gap:12px}
+.ikigai-wrap .ikigai li{border-top:1px solid var(--line);border-left:5px solid var(--c);padding:14px 18px}
+.ikigai-wrap .ikigai b{font-size:23px}
+@media(max-width:820px){.ikigai-wrap{grid-template-columns:minmax(0,1fr)}.ikigai-svg{max-width:340px}}
+.topnav{position:sticky;top:0;z-index:50;background:rgb(251 247 240 / .94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topnav .in{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:12px;padding-bottom:12px}
+.topnav .brand{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:20px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.topnav nav{display:flex;align-items:center;gap:4px}
+.topnav nav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:14.5px;padding:8px 12px;border-radius:999px;white-space:nowrap}
+.topnav nav a:hover{background:var(--linen)}
+.topnav .nav-cta{background:var(--wine);color:#FBF7F0!important;margin-left:6px}
+.topnav .nav-cta:hover{background:#651c2a!important}
+@media(max-width:1120px){.topnav .in{flex-direction:column;align-items:stretch;gap:6px;padding-top:10px;padding-bottom:8px}
+.topnav .brand{font-size:18px;text-align:center}
+.topnav nav{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+.topnav nav::-webkit-scrollbar{display:none}
+.topnav nav a{font-size:13.5px;padding:7px 11px;background:var(--linen);flex-shrink:0}
+html{scroll-padding-top:104px}}
 footer{padding:28px max(5vw,16px);font-size:14px;color:var(--soft);text-align:center}
 @media(max-width:820px){
   .hero,.split,.types,.steps-wrap,.formats,.diff3,.example,.result,.trust,.contact .cgrid{grid-template-columns:minmax(0,1fr)}
@@ -209,10 +232,23 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--soft);text-align:ce
 </head>
 <body>
 
-<section class="band">
+<header class="topnav">
+  <div class="in">
+    <a class="brand" href="#top">Даша Косогова · Маркетинг</a>
+    <nav aria-label="Разделы страницы">
+      <a href="#how">Как я помогаю</a>
+      <a href="#superpower">Суперсила</a>
+      <a href="#about">Обо мне</a>
+      <a href="#difference">Чем я отличаюсь</a>
+      <a href="#formats">Форматы работы</a>
+      <a class="nav-cta" href="#formats">Записаться</a>
+    </nav>
+  </div>
+</header>
+
+<section class="band" id="top">
   <div class="in hero">
     <div>
-      <span class="eyebrow">Даша Косогова · Маркетинг</span>
       <h1>Переезд позади. Хочешь работать на себя, но не знаешь, с чего начать?</h1>
       <p class="lead">Опыт у тебя есть, ты начинаешь не с нуля. Но своего дела, скорее всего, раньше не было. Как рассказать о себе? Что предлагать? Где искать первых клиентов? А то, что работало дома, здесь само не переносится.</p>
       <p class="lead">Я помогаю <mark>разложить всё по полочкам, найти твою «суперсилу» и рассказать о ней простыми словами</mark> — так, чтобы в новой стране тебя поняли и выбрали.</p>
@@ -247,43 +283,6 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--soft);text-align:ce
         <li>Зарабатывать на том, что ты действительно умеешь, и не зависеть от одной страны или одного круга людей.</li>
         <li>Снова чувствовать, что твой опыт видят и готовы за него платить.</li>
       </ul>
-    </div>
-  </div>
-</section>
-
-<section class="band navy" id="about">
-  <div class="in">
-    <span class="eyebrow">Обо мне</span>
-    <h2>Привет, я Даша</h2>
-    <div class="about-top">
-      <figure class="pola corners linen-tape" style="--r:-2.5deg">
-        <img class="pic" src="dasha-cafe.jpg" alt="Даша в кафе за столиком с кофе, рука у щеки">
-        <figcaption>Приходи с вопросом, как на кофе. Уйдёшь с планом.</figcaption>
-      </figure>
-      <div>
-        <h3>Моя история</h3>
-        <p>Я родилась в Сибири, на Амуре, а выросла в Пскове, недалеко от Петербурга. В 18 лет переехала в Германию. Там окончила университет с отличием: немецкая литература и социология.</p>
-        <p>Начинала в корпоративных коммуникациях и PR. Потом полгода училась онлайн-маркетингу и с тех пор работаю на ведущих позициях в маркетинге. Поэтому у меня крепкая база и в коммуникации — как рассказать историю так, чтобы её услышали, — и в онлайн-маркетинге.</p>
-        <p>В марте 2026 года я вместе с мопсом Жаком переехала в Валенсию, поближе к морю. Жак гуляет у воды за компанию, а я — за ясными мыслями.</p>
-        <p class="hand">Консультирую онлайн или лично в Валенсии.</p>
-      </div>
-    </div>
-    <div class="about">
-      <div>
-        <h3>Где я работала</h3>
-        <p>Большие бренды: Lufthansa, TUI, Hyatt, Rocco Forte. Туризм и медицина. Два стартапа с технологическими продуктами. Промышленное производство, ветеринарный бизнес, закупки, e-commerce. В основном — немецкоязычные и другие европейские рынки.</p>
-      </div>
-      <div>
-        <h3>В чём я сильна</h3>
-        <ul class="skills">
-          <li><b>Стратегия и рынки Европы.</b> Понимаю, чем отличаются рынки: как там продают и какими словами.</li>
-          <li><b>Личный бренд и путь клиента</b> — от первого знакомства с тобой до покупки.</li>
-          <li><b>Сайты.</b> Я перезапускала много сайтов. Посмотрю на структуру твоего и подскажу, что изменить, чтобы он начал продавать.</li>
-          <li><b>LinkedIn и Instagram.</b> Instagram — мой самый свежий опыт: я веду свой блог и всё проверяю на себе.</li>
-          <li><b>SEO и GEO</b> — чтобы тебя находили в Google и в ответах ИИ-помощников вроде ChatGPT.</li>
-          <li><b>Локализация.</b> Не просто перевод текста, а адаптация под людей и привычки другой страны.</li>
-        </ul>
-      </div>
     </div>
   </div>
 </section>
@@ -352,17 +351,109 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--soft);text-align:ce
     <span class="eyebrow">Главное слово</span>
     <h2>Что такое «суперсила»</h2>
     <p class="lead narrow">Я опираюсь на японскую идею «икигай». «Суперсила» — это точка, где сходятся четыре вещи:</p>
-    <ul class="ikigai">
-      <li><b>Любишь</b>то, что ты обожаешь делать</li>
-      <li><b>Умеешь</b>то, что у тебя уже много раз получалось</li>
-      <li><b>Нужно людям</b>то, на что действительно есть спрос</li>
-      <li><b>Платят</b>то, за что люди готовы тебе платить</li>
-    </ul>
+    <div class="ikigai-wrap">
+      <svg class="ikigai-svg" viewBox="0 0 480 480" role="img" aria-label="Четыре пересекающихся круга: любишь, умеешь, нужно людям, платят. В центре, где сходятся все четыре, — суперсила.">
+        <g class="ik-c">
+          <circle cx="240" cy="160" r="130" fill="#7A2434" stroke="#7A2434"/>
+          <circle cx="160" cy="240" r="130" fill="#5E8DB8" stroke="#5E8DB8"/>
+          <circle cx="320" cy="240" r="130" fill="#3E5A86" stroke="#3E5A86"/>
+          <circle cx="240" cy="320" r="130" fill="#B8925A" stroke="#B8925A"/>
+        </g>
+        <g class="ik-l">
+          <text x="240" y="80">Любишь</text>
+          <text x="88" y="236">Умеешь</text>
+          <text x="392" y="228">Нужно</text><text x="392" y="252">людям</text>
+          <text x="240" y="412">Платят</text>
+        </g>
+        <circle cx="240" cy="240" r="58" fill="#7A2434" stroke="#FBF7F0" stroke-width="4"/>
+        <text class="ik-core" x="240" y="246">суперсила</text>
+      </svg>
+      <ul class="ikigai">
+        <li style="--c:#7A2434"><b>Любишь</b>то, что ты обожаешь делать</li>
+        <li style="--c:#5E8DB8"><b>Умеешь</b>то, что у тебя уже много раз получалось</li>
+        <li style="--c:#3E5A86"><b>Нужно людям</b>то, на что действительно есть спрос</li>
+        <li style="--c:#B8925A"><b>Платят</b>то, за что люди готовы тебе платить</li>
+      </ul>
+    </div>
     <p class="lead narrow">Если чего-то из этого не хватает, дело не складывается: любимое занятие не приносит денег, или деньги есть, но нет радости. Когда сходятся все четыре, о себе становится легко рассказывать: ты говоришь о том, что любишь и умеешь, а люди слышат, в чём твоя польза для них.</p>
   </div>
 </section>
 
-<section class="band" id="formats">
+<section class="band navy" id="about">
+  <div class="in">
+    <span class="eyebrow">Обо мне</span>
+    <h2>Привет, я Даша</h2>
+    <div class="about-top">
+      <figure class="pola corners linen-tape" style="--r:-2.5deg">
+        <img class="pic" src="dasha-cafe.jpg" alt="Даша в кафе за столиком с кофе, рука у щеки">
+        <figcaption>Приходи с вопросом, как на кофе. Уйдёшь с планом.</figcaption>
+      </figure>
+      <div>
+        <h3>Моя история</h3>
+        <p>Я родилась в Сибири, на Амуре, а выросла в Пскове, недалеко от Петербурга. В 18 лет переехала в Германию. Там окончила университет с отличием: немецкая литература и социология.</p>
+        <p>Начинала в корпоративных коммуникациях и PR. Потом полгода училась онлайн-маркетингу и с тех пор работаю на ведущих позициях в маркетинге. Поэтому у меня крепкая база и в коммуникации — как рассказать историю так, чтобы её услышали, — и в онлайн-маркетинге.</p>
+        <p>В марте 2026 года я вместе с мопсом Жаком переехала в Валенсию, поближе к морю. Жак гуляет у воды за компанию, а я — за ясными мыслями.</p>
+        <p class="hand">Консультирую онлайн или лично в Валенсии.</p>
+      </div>
+    </div>
+    <div class="about">
+      <div>
+        <h3>Где я работала</h3>
+        <p>Большие бренды: Lufthansa, TUI, Hyatt, Rocco Forte. Туризм и медицина. Два стартапа с технологическими продуктами. Промышленное производство, ветеринарный бизнес, закупки, e-commerce. В основном — немецкоязычные и другие европейские рынки.</p>
+      </div>
+      <div>
+        <h3>В чём я сильна</h3>
+        <ul class="skills">
+          <li><b>Стратегия и рынки Европы.</b> Понимаю, чем отличаются рынки: как там продают и какими словами.</li>
+          <li><b>Личный бренд и путь клиента</b> — от первого знакомства с тобой до покупки.</li>
+          <li><b>Сайты.</b> Я перезапускала много сайтов. Посмотрю на структуру твоего и подскажу, что изменить, чтобы он начал продавать.</li>
+          <li><b>LinkedIn и Instagram.</b> Instagram — мой самый свежий опыт: я веду свой блог и всё проверяю на себе.</li>
+          <li><b>SEO и GEO</b> — чтобы тебя находили в Google и в ответах ИИ-помощников вроде ChatGPT.</li>
+          <li><b>Локализация.</b> Не просто перевод текста, а адаптация под людей и привычки другой страны.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt lemon-side" id="experience">
+  <div class="in trust">
+    <div>
+      <span class="eyebrow">Опыт</span>
+      <h2>Почему мне можно доверять</h2>
+      <div class="nums">
+        <div class="wide"><b>15</b><span>лет в маркетинге на ведущих позициях в Германии, Испании и Италии</span></div>
+        <div><b>5</b><span>языков, на которых свободно говорю</span></div>
+        <div><b>3</b><span>страны, в которых долгое время жила</span></div>
+      </div>
+      <p class="brands">Lufthansa · TUI · Hyatt · Rocco Forte · стартапы</p>
+      <p class="lead"><b>А ещё — доверяй, но проверяй.</b> Свой блог я строю с нуля, у всех на глазах. Он станет моим самым ярким кейсом.</p>
+    </div>
+    <div aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="band" id="difference">
+  <div class="in">
+    <span class="eyebrow">Отличие</span>
+    <h2>Что я могу, чего не могут другие эксперты</h2>
+    <p class="lead narrow"><b>Я понимаю и тебя, и твоего будущего клиента.</b></p>
+    <div class="diff3">
+      <div><h3>Тебя</h3><p>Я родилась в России, в 18 лет переехала в Германию, а в 47 — в Испанию. Я на 100 % знаю, каково начинать заново. Знаю, как мы социализированы, как работает наша психология, почему и когда мы покупаем или не покупаем.</p></div>
+      <div><h3>Твоего клиента</h3><p>25 лет я жила и работала в Германии, 2 года в Италии и 2 года в Испании. Делала международный маркетинг для разных стран Европы — от туризма и медицины до технологий. Я знаю, как здесь выбирают и почему начинают или не начинают покупать.</p></div>
+      <div><h3>Всю картину</h3><p>Я маркетолог-стратег с 15-летним стажем и системным подходом. Моя сильная сторона — видеть ясность там, где всё меняется и кажется хаосом. Трижды строила маркетинг с нуля в разных компаниях. А ещё я ментор и коуч.</p></div>
+    </div>
+    <div class="example">
+      <h3>Пример: «Цену напишу в личку»</h3>
+      <div>
+        <p><b>Немец</b>, скорее всего, подумает: «Скрывает цену — значит, дорого или несерьёзно».</p>
+        <p><b>Испанец</b> попробует найти твой WhatsApp и сразу узнать цену.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="formats">
   <div class="in">
     <span class="eyebrow">Дальше с Дашей</span>
     <h2>Форматы работы</h2>
@@ -444,26 +535,6 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--soft);text-align:ce
   </div>
 </section>
 
-<section class="band alt">
-  <div class="in">
-    <span class="eyebrow">Отличие</span>
-    <h2>Что я могу, чего не могут другие эксперты</h2>
-    <p class="lead narrow"><b>Я понимаю и тебя, и твоего будущего клиента.</b></p>
-    <div class="diff3">
-      <div><h3>Тебя</h3><p>Я родилась в России, в 18 лет переехала в Германию, а в 47 — в Испанию. Я на 100 % знаю, каково начинать заново. Знаю, как мы социализированы, как работает наша психология, почему и когда мы покупаем или не покупаем.</p></div>
-      <div><h3>Твоего клиента</h3><p>25 лет я жила и работала в Германии, 2 года в Италии и 2 года в Испании. Делала международный маркетинг для разных стран Европы — от туризма и медицины до технологий. Я знаю, как здесь выбирают и почему начинают или не начинают покупать.</p></div>
-      <div><h3>Всю картину</h3><p>Я маркетолог-стратег с 15-летним стажем и системным подходом. Моя сильная сторона — видеть ясность там, где всё меняется и кажется хаосом. Трижды строила маркетинг с нуля в разных компаниях. А ещё я ментор и коуч.</p></div>
-    </div>
-    <div class="example">
-      <h3>Пример: «Цену напишу в личку»</h3>
-      <div>
-        <p><b>Немец</b>, скорее всего, подумает: «Скрывает цену — значит, дорого или несерьёзно».</p>
-        <p><b>Испанец</b> попробует найти твой WhatsApp и сразу узнать цену.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="band">
   <div class="in">
     <span class="eyebrow">Результат</span>
@@ -478,23 +549,6 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--soft);text-align:ce
   </div>
 </section>
 
-
-<section class="band alt lemon-side">
-  <div class="in trust">
-    <div>
-      <span class="eyebrow">Опыт</span>
-      <h2>Почему мне можно доверять</h2>
-      <div class="nums">
-        <div class="wide"><b>15</b><span>лет в маркетинге на ведущих позициях в Германии, Испании и Италии</span></div>
-        <div><b>5</b><span>языков, на которых свободно говорю</span></div>
-        <div><b>3</b><span>страны, в которых долгое время жила</span></div>
-      </div>
-      <p class="brands">Lufthansa · TUI · Hyatt · Rocco Forte · стартапы</p>
-      <p class="lead"><b>А ещё — доверяй, но проверяй.</b> Свой блог я строю с нуля, у всех на глазах. Он станет моим самым ярким кейсом.</p>
-    </div>
-    <div aria-hidden="true"></div>
-  </div>
-</section>
 
 <section class="band contact" id="contact">
   <div class="in cgrid">
