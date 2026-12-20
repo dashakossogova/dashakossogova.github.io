@@ -79,10 +79,10 @@ mark{background:none;color:var(--wine);font-weight:800}
 /* steps */
 .steps-wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:clamp(28px,5vw,64px);align-items:start}
 .steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:26px}
-.steps li{counter-increment:s;display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 18px}
-.steps li::before{content:counter(s);grid-row:span 2;width:56px;height:56px;border-radius:50%;border:2px solid var(--wine);color:var(--wine);display:grid;place-items:center;font-family:'Playfair Display',serif;font-style:italic;font-size:26px}
-.steps b{display:block;font-size:19px;line-height:1.35;margin-bottom:6px}
-.steps p{margin:0}
+.steps > li{counter-increment:s;display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 18px}
+.steps > li::before{content:counter(s);grid-row:span 2;width:56px;height:56px;border-radius:50%;border:2px solid var(--wine);color:var(--wine);display:grid;place-items:center;font-family:'Playfair Display',serif;font-style:italic;font-size:26px}
+.steps > li > b{display:block;font-size:19px;line-height:1.35;margin-bottom:6px}
+.steps > li > p{margin:0}
 /* formats */
 .formats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .f{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:clamp(24px,3vw,34px);display:flex;flex-direction:column}
@@ -172,6 +172,29 @@ dialog.book::backdrop{background:rgb(29 44 76 / .55)}
 .book .done p{margin:10px 0 22px}
 @media(max-width:560px){.book .two{grid-template-columns:1fr}}
 @media(max-width:820px){.house{grid-template-columns:1fr}.house li+li{border-left:0;border-top:1px dashed var(--line)}}
+.power{grid-column:2;margin-top:18px;background:var(--linen);border-left:3px solid var(--wine);border-radius:4px;padding:18px 22px}
+.power h3{font-size:22px;margin-bottom:8px;color:var(--wine)}
+.power ul{margin:0 0 12px;padding-left:20px}
+.power p:last-child{margin:0}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.about .hand{margin-top:6px}
+.skills{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.skills li{border-top:1px solid var(--line);padding-top:10px}
+@media(max-width:820px){.about{grid-template-columns:minmax(0,1fr)}}
+.more{display:inline-block;margin-top:10px;color:var(--wine);font-weight:800;text-decoration:none;border-bottom:1.5px solid currentColor}
+.ikigai{list-style:none;margin:26px 0 28px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.ikigai li{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--wine);border-radius:4px;padding:18px 20px;color:var(--soft)}
+.ikigai b{display:block;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:500;font-size:26px;line-height:1.15;color:var(--ink);margin-bottom:6px}
+.navy{background:#1D2C4C;color:#F3EEE4}
+.navy h2,.navy h3{color:#FBF7F0}
+.navy .eyebrow,.navy .hand{color:#E29AA7}
+.navy .skills li{border-top-color:rgb(251 247 240 / .18)}
+.navy .skills b{color:#FBF7F0}
+.about-top{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(28px,5vw,64px);align-items:center;margin-bottom:clamp(36px,5vw,56px)}
+.about-top .pola{max-width:380px}
+@media(max-width:820px){.ikigai{grid-template-columns:repeat(2,minmax(0,1fr))}.about-top{grid-template-columns:minmax(0,1fr)}.about-top .pola{max-width:320px}}
+.want-col{align-self:end}
+@media(min-width:821px){.want-col{padding-bottom:30px}}
 footer{padding:28px max(5vw,16px);font-size:14px;color:var(--soft);text-align:center}
 @media(max-width:820px){
   .hero,.split,.types,.steps-wrap,.formats,.diff3,.example,.result,.trust,.contact .cgrid{grid-template-columns:minmax(0,1fr)}
@@ -189,10 +212,10 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--soft);text-align:ce
 <section class="band">
   <div class="in hero">
     <div>
-      <span class="eyebrow">Даша Косогова · Маркетолог: личный бренд, как найти клиентов в Европе</span>
-      <h1>Помогу найти клиентов в Европе — и рассказать о твоём деле так, чтобы тебя выбирали</h1>
-      <p class="lead">Мои клиенты переехали в Европу и начали работать на себя: так сложились обстоятельства или это было давней мечтой. Опыт у них есть, они начинают не с нуля. Но здесь всё оказалось сложнее: то, что работало дома, само не переносится. Они стараются, делают вроде бы всё правильно, а клиентов мало.</p>
-      <p class="lead">Я помогаю понять, <mark>в чём ты сильнее других и кому это нужно здесь, и рассказать об этом так, чтобы тебя поняли и оценили люди в новой стране.</mark> Чтобы твоё дело не зависело от одной страны или одного круга знакомых.</p>
+      <span class="eyebrow">Даша Косогова · Маркетинг</span>
+      <h1>Переезд позади. Хочешь работать на себя, но не знаешь, с чего начать?</h1>
+      <p class="lead">Опыт у тебя есть, ты начинаешь не с нуля. Но своего дела, скорее всего, раньше не было. Как рассказать о себе? Что предлагать? Где искать первых клиентов? А то, что работало дома, здесь само не переносится.</p>
+      <p class="lead">Я помогаю <mark>разложить всё по полочкам, найти твою «суперсилу» и рассказать о ней простыми словами</mark> — так, чтобы в новой стране тебя поняли и выбрали.</p>
       <div class="row">
         <a class="btn" href="#formats">Записаться</a>
         <a class="btn line" href="#how">Как я помогаю</a>
@@ -217,16 +240,51 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--soft);text-align:ce
         <li>«Сарафанное радио, которое работало дома, здесь не работает. А как искать клиентов?»</li>
         <li>«Я хожу от одного специалиста к другому, плачу за курсы и консультации, а вопросов в голове всё больше. И с чего начать, так и не понимаю».</li>
       </ul>
+    </div>
+    <div class="want-col">
       <h3>Чего ты хочешь</h3>
       <ul class="want">
         <li>Зарабатывать на том, что ты действительно умеешь, и не зависеть от одной страны или одного круга людей.</li>
         <li>Снова чувствовать, что твой опыт видят и готовы за него платить.</li>
       </ul>
     </div>
-    <figure class="side-pic pola corners" style="--r:-2.5deg">
-      <img class="pic" src="dasha-cafe.jpg" alt="Даша в кафе за столиком с кофе, рука у щеки">
-      <figcaption>Приходи с вопросом, как на кофе. Уйдёшь с планом.</figcaption>
-    </figure>
+  </div>
+</section>
+
+<section class="band navy" id="about">
+  <div class="in">
+    <span class="eyebrow">Обо мне</span>
+    <h2>Привет, я Даша</h2>
+    <div class="about-top">
+      <figure class="pola corners linen-tape" style="--r:-2.5deg">
+        <img class="pic" src="dasha-cafe.jpg" alt="Даша в кафе за столиком с кофе, рука у щеки">
+        <figcaption>Приходи с вопросом, как на кофе. Уйдёшь с планом.</figcaption>
+      </figure>
+      <div>
+        <h3>Моя история</h3>
+        <p>Я родилась в Сибири, на Амуре, а выросла в Пскове, недалеко от Петербурга. В 18 лет переехала в Германию. Там окончила университет с отличием: немецкая литература и социология.</p>
+        <p>Начинала в корпоративных коммуникациях и PR. Потом полгода училась онлайн-маркетингу и с тех пор работаю на ведущих позициях в маркетинге. Поэтому у меня крепкая база и в коммуникации — как рассказать историю так, чтобы её услышали, — и в онлайн-маркетинге.</p>
+        <p>В марте 2026 года я вместе с мопсом Жаком переехала в Валенсию, поближе к морю. Жак гуляет у воды за компанию, а я — за ясными мыслями.</p>
+        <p class="hand">Консультирую онлайн или лично в Валенсии.</p>
+      </div>
+    </div>
+    <div class="about">
+      <div>
+        <h3>Где я работала</h3>
+        <p>Большие бренды: Lufthansa, TUI, Hyatt, Rocco Forte. Туризм и медицина. Два стартапа с технологическими продуктами. Промышленное производство, ветеринарный бизнес, закупки, e-commerce. В основном — немецкоязычные и другие европейские рынки.</p>
+      </div>
+      <div>
+        <h3>В чём я сильна</h3>
+        <ul class="skills">
+          <li><b>Стратегия и рынки Европы.</b> Понимаю, чем отличаются рынки: как там продают и какими словами.</li>
+          <li><b>Личный бренд и путь клиента</b> — от первого знакомства с тобой до покупки.</li>
+          <li><b>Сайты.</b> Я перезапускала много сайтов. Посмотрю на структуру твоего и подскажу, что изменить, чтобы он начал продавать.</li>
+          <li><b>LinkedIn и Instagram.</b> Instagram — мой самый свежий опыт: я веду свой блог и всё проверяю на себе.</li>
+          <li><b>SEO и GEO</b> — чтобы тебя находили в Google и в ответах ИИ-помощников вроде ChatGPT.</li>
+          <li><b>Локализация.</b> Не просто перевод текста, а адаптация под людей и привычки другой страны.</li>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -238,9 +296,9 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--soft);text-align:ce
       <article class="type">
         <span class="n">1</span>
         <h3>«Я в эмиграции и теперь работаю на себя»</h3>
-        <p class="pain">Дома у тебя была работа по найму. Здесь диплом не признают, языка пока не хватает, в местную компанию не берут. Или своё дело — давняя мечта, и теперь самое время.</p>
+        <p class="pain">Дома у тебя была работа по найму. Здесь диплом не признают, языка пока не хватает, в местную компанию не берут. И ты хочешь начать своё дело.</p>
         <p class="lbl">Что изменится</p>
-        <p>Ты увидишь, какая часть твоего опыта — твоя сильная сторона здесь, кому она нужна и в каком виде её предлагать. И сделаешь первые шаги к первым клиентам.</p>
+        <p>Ты увидишь, какая часть твоего опыта — твоя «суперсила» здесь, кому она нужна и в каком виде её можно предлагать. И сделаешь первые шаги к первым клиентам.</p>
         <p class="feel">«Я знаю, с чего начать. Это мой шанс»</p>
       </article>
       <article class="type">
@@ -275,15 +333,32 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--soft);text-align:ce
   <div class="in steps-wrap">
     <div class="glass">
       <span class="eyebrow">Метод</span>
-      <h2>Как я помогаю: четыре шага</h2>
+      <h2>Как я помогаю: пять шагов</h2>
       <ol class="steps">
-        <li><b>Находим, в чём ты сильнее других и кому это нужно здесь</b><p>Выясняем, за что клиенты выбирали тебя дома, в чём ты сильнее других и кому это нужно здесь. Проверяем, сходится ли то, что ты предлагаешь, с тем, что ты действительно умеешь и можешь показать. Решаем, что из прошлого опыта работает и здесь, а о чём нужно рассказать по-новому.</p></li>
-        <li><b>Формулируем это коротко и понятно для новых клиентов</b><p>Немцы, испанцы и итальянцы выбирают по-разному. Одним важны факты и гарантии, другим — личное знакомство и доверие. Подбираем слова, примеры и цену под твою страну и твоего клиента.</p></li>
+        <li><b>Раскладываем всё по полочкам и находим твою «суперсилу»</b><p>Часто ко мне приходят с целым ворохом мыслей: идей много, а что из этого главное, непонятно. Я задаю вопросы, слушаю и раскладываю всё по полочкам. Из этой структуры часто и видна «суперсила». Так было с одной из моих клиенток: у неё были и своё приложение, и услуги. Мы разобрали её опыт и личный бренд и увидели, в чём её настоящая сила.</p>
+          <a class="more" href="#superpower">Что такое «суперсила» →</a></li>
+        <li><b>Строим «фундамент» — твоё позиционирование</b><p>Позиционирование — это четыре предложения, в которых ясно сказано: какую пользу ты приносишь, кому, что изменится у этих людей благодаря твоей услуге или продукту и почему им стоит выбрать именно тебя. Звучит просто, но на деле это целый путь. Я проведу тебя по нему, и это будет очень интересный путь: ты лучше поймёшь, кто ты в своём деле.</p></li>
         <li><b>Находим, где искать новых клиентов</b><p>Не везде сразу, а в двух-трёх местах, где твой клиент на самом деле ищет и выбирает: Instagram, Google, сайт, рекомендации, LinkedIn, WhatsApp. Пробуем, смотрим, что работает, и усиливаем это.</p></li>
-        <li><b>Работаем вместе над твоим продвижением</b><p>Сайт, план публикаций, LinkedIn, Instagram — всё вытекает из ясного понимания, в чём ты сильнее других. Отдельные задачи я могу взять на себя как проект.</p></li>
+        <li><b>Работаем вместе над твоим продвижением</b><p>Сайт, Instagram, LinkedIn, план публикаций — всё строим на твоём «фундаменте». Отдельные задачи я могу взять на себя как проект.</p></li>
+        <li><b>Выбираем рынки Европы</b><p>И только потом решаем, на какие европейские рынки тебе стоит выходить и как изменить контент под каждый из них. Немцы, испанцы и итальянцы выбирают по-разному: одним важны факты и гарантии, другим — личное знакомство и доверие.</p></li>
       </ol>
     </div>
     <div aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="band alt" id="superpower">
+  <div class="in">
+    <span class="eyebrow">Главное слово</span>
+    <h2>Что такое «суперсила»</h2>
+    <p class="lead narrow">Я опираюсь на японскую идею «икигай». «Суперсила» — это точка, где сходятся четыре вещи:</p>
+    <ul class="ikigai">
+      <li><b>Любишь</b>то, что ты обожаешь делать</li>
+      <li><b>Умеешь</b>то, что у тебя уже много раз получалось</li>
+      <li><b>Нужно людям</b>то, на что действительно есть спрос</li>
+      <li><b>Платят</b>то, за что люди готовы тебе платить</li>
+    </ul>
+    <p class="lead narrow">Если чего-то из этого не хватает, дело не складывается: любимое занятие не приносит денег, или деньги есть, но нет радости. Когда сходятся все четыре, о себе становится легко рассказывать: ты говоришь о том, что любишь и умеешь, а люди слышат, в чём твоя польза для них.</p>
   </div>
 </section>
 
@@ -291,24 +366,19 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--soft);text-align:ce
   <div class="in">
     <span class="eyebrow">Дальше с Дашей</span>
     <h2>Форматы работы</h2>
-    <p class="lead narrow">Начать можно с любого формата — с того, что нужно тебе сейчас. Если не знаешь, что выбрать, приходи на знакомство.</p>
+    <p class="lead narrow">Начать можно с любого формата — с того, что нужно тебе сейчас. Если не знаешь, что выбрать, приходи на бесплатное знакомство.</p>
     <div class="formats">
       <article class="f intro">
         <div>
-          <h3>Консультация-знакомство</h3>
-          <p class="lbl">Подходит, если</p>
-          <p>ты хочешь познакомиться со мной и моими форматами работы и услышать мой стратегический взгляд на то, что у тебя уже есть и что можно подкрутить.</p>
-          <p class="lbl">Как проходит</p>
-          <ol>
-            <li>Перед встречей ты заполняешь короткую анкету.</li>
-            <li>Мы встречаемся по видеосвязи на 30 минут.</li>
-          </ol>
-          <p style="margin:0">Если после знакомства ты берёшь любой формат работы в течение 2 недель, 30 € вычитаются из его цены.</p>
+          <h3>Знакомство</h3>
+          <p class="lbl">Зачем</p>
+          <p>Познакомиться друг с другом и понять, о чём может быть наша совместная работа: какой у тебя вопрос и могу ли я с ним помочь.</p>
+          <p style="margin:0">Я расскажу, как работаю, какие у меня форматы и какие шаги я бы сделала в твоей ситуации.</p>
         </div>
         <div class="side">
-          <p class="dur" style="margin:0">1 встреча · 30 минут</p>
-          <p class="cost">30 €</p>
-          <button class="btn" type="button" data-format="Консультация-знакомство — 30 минут" data-intro>Записаться на знакомство</button>
+          <p class="dur" style="margin:0">20 минут · по видеосвязи</p>
+          <p class="cost">Бесплатно</p>
+          <button class="btn" type="button" data-format="Знакомство — 20 минут, бесплатно" data-intro>Записаться на знакомство</button>
         </div>
       </article>
       <article class="f">
@@ -316,16 +386,20 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--soft);text-align:ce
         <p class="sub">Разовая стратегическая консультация</p>
         <p class="dur">1 встреча · 60 минут</p>
         <p class="lbl">Подходит, если</p>
-        <p>у тебя есть одна конкретная проблема, которая мешает двигаться дальше и привлекать клиентов.</p>
-        <p class="lbl">Результат</p>
-        <p>Продуманный план действий, который я пишу специально для тебя, чтобы решить эту проблему и двигаться дальше. Например: что сделать, чтобы твой сайт или профиль в Instagram начал привлекать клиентов и продавать.</p>
+        <p>у тебя есть один конкретный вопрос. Здесь всегда так: один вопрос — один ответ.</p>
+        <p class="lbl">Например</p>
+        <ul>
+          <li>«Почему мой сайт не продаёт?»</li>
+          <li>«Почему мой Instagram не растёт?»</li>
+          <li>«Я не знаю, о чём писать и как делать контент».</li>
+          <li>«Мне нужно сориентироваться: я пока вообще не понимаю, с чего начать».</li>
+        </ul>
         <p class="lbl">Как проходит</p>
         <ol>
           <li>Перед встречей ты заполняешь анкету.</li>
-          <li>Мы встречаемся по видеосвязи на 60 минут и разбираем твою главную проблему на сегодня.</li>
-          <li>В течение 3 рабочих дней ты получаешь от меня подробные письменные рекомендации.</li>
+          <li>Мы встречаемся по видеосвязи на 60 минут.</li>
+          <li>В течение 3 рабочих дней ты получаешь от меня письменные рекомендации.</li>
         </ol>
-        <p class="cost">150 €</p>
         <button class="btn" type="button" data-format="Чертёж — разовая стратегическая консультация">Записаться</button>
       </article>
       <article class="f">
@@ -334,46 +408,36 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--soft);text-align:ce
         <p class="dur">4 встречи · раз в неделю по 60 минут</p>
         <p class="lbl">Подходит, если</p>
         <p>ты делаешь много, но не можешь коротко сказать, что продаёшь и кому.</p>
+        <p class="lbl">Что делаем</p>
+        <p>Строим твой «фундамент» — позиционирование. Это четыре предложения: какую пользу ты приносишь, кому, что у этих людей изменится и почему им выбрать тебя.</p>
+        <p>Чтобы их найти, мы вместе смотрим на всё: твой продукт и услуги, личный бренд, рынок и спрос — что люди ищут, какими словами и где, и кто твои конкуренты.</p>
         <p class="lbl">Результат</p>
-        <p>Твой стратегический фундамент, записанный в одном документе:</p>
-        <ul>
-          <li>что именно ты продаёшь;</li>
-          <li>чем ты отличаешься от других и кто эти другие;</li>
-          <li>кто твой идеальный клиент;</li>
-          <li>какие его потребности ты закрываешь своими услугами или продуктом.</li>
-        </ul>
-        <p>С этим фундаментом ты можешь рассказать о себе на любой бизнес-встрече. Ты чётко знаешь ответы на вопросы, что ты делаешь, кто твой клиент и в чём твоя польза.</p>
+        <p>Позиционирование в одном документе. Оно станет основой для твоего контента и всех услуг и пройдёт «красной нитью» через всё, что ты делаешь в маркетинге.</p>
         <p class="lbl">Как проходит</p>
         <ol>
           <li>Перед первой встречей ты заполняешь анкету.</li>
-          <li>На первой встрече мы смотрим, что уже есть и что нужно подправить, составляем план и договариваемся, как будем идти к цели.</li>
+          <li>На первой встрече смотрим, что уже есть, и составляем план.</li>
           <li>Потом ещё 3 встречи, раз в неделю: обсуждаем результаты и следующие шаги.</li>
         </ol>
-        <p>Как применять фундамент на деле, чтобы привлекать клиентов, мы разбираем в формате «Свой дом».</p>
-        <p class="cost">490 €</p>
         <button class="btn" type="button" data-format="Фундамент — стратегический спринт на месяц">Записаться</button>
       </article>
       <article class="f">
         <h3>Свой дом</h3>
         <p class="sub">Сопровождение 12 недель</p>
         <p class="dur">Встреча раз в неделю по 60 минут</p>
-        <p class="lbl">Подходит, если ты хочешь</p>
-        <ul>
-          <li>выстроить крепкий стратегический фундамент: чётко знать, что ты продаёшь, какие потребности какого клиента закрываешь и чем отличаешься от других;</li>
-          <li>выстроить свою маркетинговую стратегию и выйти к клиентам на новом рынке.</li>
-        </ul>
+        <p class="lbl">Подходит, если</p>
+        <p>твой «фундамент» уже готов: после формата «Фундамент» или потому, что ты уже чётко знаешь, что продаёшь, кому и чем отличаешься от других.</p>
+        <p class="lbl">Что делаем</p>
+        <p>Развиваем всё, что стоит на этом фундаменте: каналы продвижения, сайт, контент.</p>
         <p class="lbl">Цель</p>
         <p>Первые разговоры с твоими новыми клиентами.</p>
-        <p>Если фундамента ещё нет, в первые недели мы строим его вместе. Потом применяем его в разных каналах, чтобы выйти на разговоры с первыми клиентами.</p>
-        <p class="cost">1290 € или 3 × 430 €</p>
         <button class="btn" type="button" data-format="Свой дом — сопровождение 12 недель">Записаться</button>
       </article>
       <article class="f">
         <h3>Проекты</h3>
         <p class="sub">Отдельные задачи по продвижению</p>
         <p class="dur">По договорённости</p>
-        <p>Сайт, тексты, план публикаций. Беру задачу на себя по твоему заданию и делаю её под ключ, исходя из ясного понимания того, в чём ты сильнее других.</p>
-        <p class="cost">Цена по запросу</p>
+        <p>Сайт, тексты, план публикаций. Беру задачу на себя по твоему заданию и делаю её под ключ.</p>
         <button class="btn line" type="button" data-format="Проект — отдельная задача по продвижению">Обсудить проект</button>
       </article>
     </div>
@@ -414,6 +478,7 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--soft);text-align:ce
   </div>
 </section>
 
+
 <section class="band alt lemon-side">
   <div class="in trust">
     <div>
@@ -436,16 +501,15 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--soft);text-align:ce
     <div>
       <h2>Давай познакомимся?</h2>
       <p class="lead">Напиши мне в Instagram пару слов о себе и своём вопросе. Я отвечу лично — без ботов и автоответов.</p>
-      <div class="row"><a class="btn" href="https://ig.me/m/dashakossogova_marketing">Написать Даше в Instagram</a></div>
-      <p style="margin-top:16px;font-weight:800">@dashakossogova_marketing</p>
+      <div class="row"><a class="btn" href="https://ig.me/m/dashakos_marketing">Написать Даше в Instagram</a></div>
+      <p style="margin-top:16px;font-weight:800">@dashakos_marketing</p>
       <p class="hand" style="color:var(--C);margin-top:18px">Скажу как есть — и помогу это исправить</p>
     </div>
     <div aria-hidden="true"></div>
   </div>
 </section>
 
-<footer>Даша Косогова · Маркетолог: личный бренд, как найти клиентов в Европе · Валенсия</footer>
-
+<footer>Даша Косогова · Маркетинг · онлайн и в Валенсии</footer>
 
 <dialog class="book" id="book" aria-labelledby="book-title">
   <div style="position:relative">
@@ -489,7 +553,7 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--soft);text-align:ce
 </dialog>
 <script>
 (function(){
-  var KEY = 'WEB3FORMS_ACCESS_KEY';
+  var KEY = 'e5dcfc72-bfbd-4533-b122-e31e5659b23f';
   var dlg = document.getElementById('book'), form = document.getElementById('book-form'),
       done = document.getElementById('book-done'), status = document.getElementById('book-status'),
       fmt = document.getElementById('book-format'), chosen = document.getElementById('book-chosen');
@@ -507,7 +571,7 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--soft);text-align:ce
   form.addEventListener('submit', function(e){
     e.preventDefault();
     if (!form.checkValidity()) { status.className = 'status err'; status.textContent = 'Пожалуйста, заполни все поля и отметь согласие.'; form.reportValidity(); return; }
-    if (KEY.indexOf('WEB3FORMS') === 0) { status.className = 'status err'; status.textContent = 'Форма ещё не подключена. Напиши мне, пожалуйста, в Instagram: @dashakossogova_marketing'; return; }
+    if (KEY.indexOf('WEB3FORMS') === 0) { status.className = 'status err'; status.textContent = 'Форма ещё не подключена. Напиши мне, пожалуйста, в Instagram: @dashakos_marketing'; return; }
     var data = Object.fromEntries(new FormData(form));
     data.access_key = KEY;
     data.subject = 'Новая заявка: ' + fmt.value;
@@ -516,7 +580,7 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--soft);text-align:ce
     fetch('https://api.web3forms.com/submit', {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'}, body: JSON.stringify(data)})
       .then(function(r){ return r.json(); })
       .then(function(j){ if (j.success) { form.reset(); form.hidden = true; done.hidden = false; } else { throw 0; } })
-      .catch(function(){ status.className = 'status err'; status.textContent = 'Не получилось отправить. Попробуй ещё раз или напиши мне в Instagram: @dashakossogova_marketing'; })
+      .catch(function(){ status.className = 'status err'; status.textContent = 'Не получилось отправить. Попробуй ещё раз или напиши мне в Instagram: @dashakos_marketing'; })
       .finally(function(){ btn.disabled = false; });
   });
 })();
