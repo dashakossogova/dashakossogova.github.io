@@ -378,7 +378,7 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--soft);text-align:ce
         <div class="side">
           <p class="dur" style="margin:0">20 минут · по видеосвязи</p>
           <p class="cost">Бесплатно</p>
-          <button class="btn" type="button" data-format="Знакомство — 20 минут, бесплатно" data-intro>Записаться на знакомство</button>
+          <button class="btn" type="button" data-format="Знакомство — 20 минут, бесплатно" data-set="intro">Записаться на знакомство</button>
         </div>
       </article>
       <article class="f">
@@ -400,7 +400,7 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--soft);text-align:ce
           <li>Мы встречаемся по видеосвязи на 60 минут.</li>
           <li>В течение 3 рабочих дней ты получаешь от меня письменные рекомендации.</li>
         </ol>
-        <button class="btn" type="button" data-format="Чертёж — разовая стратегическая консультация">Записаться</button>
+        <button class="btn" type="button" data-format="Чертёж — разовая стратегическая консультация" data-set="cherteg">Записаться</button>
       </article>
       <article class="f">
         <h3>Фундамент</h3>
@@ -419,7 +419,7 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--soft);text-align:ce
           <li>На первой встрече смотрим, что уже есть, и составляем план.</li>
           <li>Потом ещё 3 встречи, раз в неделю: обсуждаем результаты и следующие шаги.</li>
         </ol>
-        <button class="btn" type="button" data-format="Фундамент — стратегический спринт на месяц">Записаться</button>
+        <button class="btn" type="button" data-format="Фундамент — стратегический спринт на месяц" data-set="fundament">Записаться</button>
       </article>
       <article class="f">
         <h3>Свой дом</h3>
@@ -431,14 +431,14 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--soft);text-align:ce
         <p>Развиваем всё, что стоит на этом фундаменте: каналы продвижения, сайт, контент.</p>
         <p class="lbl">Цель</p>
         <p>Первые разговоры с твоими новыми клиентами.</p>
-        <button class="btn" type="button" data-format="Свой дом — сопровождение 12 недель">Записаться</button>
+        <button class="btn" type="button" data-format="Свой дом — сопровождение 12 недель" data-set="fundament">Записаться</button>
       </article>
       <article class="f">
         <h3>Проекты</h3>
         <p class="sub">Отдельные задачи по продвижению</p>
         <p class="dur">По договорённости</p>
         <p>Сайт, тексты, план публикаций. Беру задачу на себя по твоему заданию и делаю её под ключ.</p>
-        <button class="btn line" type="button" data-format="Проект — отдельная задача по продвижению">Обсудить проект</button>
+        <button class="btn line" type="button" data-format="Проект — отдельная задача по продвижению" data-set="project">Обсудить проект</button>
       </article>
     </div>
   </div>
@@ -524,21 +524,24 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--soft);text-align:ce
         <label>Имя<input name="Имя" autocomplete="given-name" required></label>
         <label>Фамилия<input name="Фамилия" autocomplete="family-name" required></label>
       </div>
-      <div class="two">
-        <label>Ник в Instagram<input name="Instagram" placeholder="@" autocomplete="off" required></label>
-        <label>Телефон<input name="Телефон" type="tel" autocomplete="tel" placeholder="+34 …" required></label>
-      </div>
-      <label>Твой бизнес <small>Чем ты занимаешься и в какой стране?</small><input name="Бизнес" required></label>
-      <fieldset id="intro-fields" disabled>
-        <label>Сайт бизнеса <small>Если сайта пока нет, оставь пустым</small><input name="Сайт бизнеса" type="url" placeholder="https://"></label>
-        <label>Instagram бизнеса <small>Если он отличается от личного</small><input name="Instagram бизнеса" placeholder="@"></label>
-        <label>Три самые большие сложности <small>С чем тебе сейчас больше всего нужна помощь?</small>
-          <input name="Сложность 1" placeholder="1." required>
-          <input name="Сложность 2" placeholder="2." required>
-          <input name="Сложность 3" placeholder="3." required></label>
+      <label>Телефон <small>Лучше тот, на котором есть WhatsApp или Telegram</small><input name="Телефон" type="tel" autocomplete="tel" placeholder="+34 …" required></label>
+      <label>Ссылка на Instagram твоего бизнеса<input name="Instagram бизнеса" placeholder="https://instagram.com/…" required></label>
+      <label>Ссылка на сайт твоего бизнеса <small>Если сайта пока нет, оставь пустым</small><input name="Сайт бизнеса" placeholder="https://"></label>
+      <fieldset data-set="intro">
+        <label>Есть важная тема, которую ты хочешь со мной обсудить? <small>Тогда напиши её здесь :)</small><textarea name="Тема для знакомства"></textarea></label>
       </fieldset>
-      <fieldset id="ask-fields">
-        <label>Твой запрос <small>Что ты хочешь обсудить со мной на консультации?</small><textarea name="Запрос" required></textarea></label>
+      <fieldset data-set="cherteg">
+        <label>Опиши свой запрос <small>Какую ОДНУ тему ты хочешь решить?</small><textarea name="Запрос (одна тема)" required></textarea></label>
+        <label>Расскажи в 4 предложениях, чем ты занимаешься <small>Кому и что ты предлагаешь, какие проблемы при этом решаешь и почему клиенты должны выбрать тебя, а не конкурента?</small><textarea name="Чем занимаюсь (4 предложения)" required></textarea></label>
+      </fieldset>
+      <fieldset data-set="fundament">
+        <label>Расскажи в 4 предложениях, чем ты занимаешься <small>Кому и что ты предлагаешь, какие проблемы при этом решаешь и почему клиенты должны выбрать тебя, а не конкурента?</small><textarea name="Чем занимаюсь (4 предложения)" required></textarea></label>
+        <label>Есть ли у тебя первые клиенты и отзывы?<textarea name="Первые клиенты и отзывы" required></textarea></label>
+        <label>Опиши свои сложности сейчас <small>Что ты хочешь решить вместе со мной?</small><textarea name="Сложности сейчас" required></textarea></label>
+      </fieldset>
+      <fieldset data-set="project">
+        <label>Расскажи в 4 предложениях, чем ты занимаешься <small>Кому и что ты предлагаешь, какие проблемы при этом решаешь и почему клиенты должны выбрать тебя, а не конкурента?</small><textarea name="Чем занимаюсь (4 предложения)" required></textarea></label>
+        <label>Опиши задачу <small>Что ты хочешь решить с моей помощью?</small><textarea name="Задача проекта" required></textarea></label>
       </fieldset>
       <label class="consent"><input type="checkbox" name="Согласие" value="да" required>Я даю согласие, что Даша использует эти данные только для того, чтобы связаться со мной по поводу консультации.</label>
       <p class="status" id="book-status" role="status"></p>
@@ -560,9 +563,7 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--soft);text-align:ce
   document.querySelectorAll('[data-format]').forEach(function(b){
     b.addEventListener('click', function(){
       fmt.value = b.dataset.format; chosen.textContent = b.dataset.format;
-      var intro = b.hasAttribute('data-intro');
-      document.getElementById('intro-fields').disabled = !intro;
-      document.getElementById('ask-fields').disabled = intro;
+      form.querySelectorAll('fieldset[data-set]').forEach(function(f){ f.disabled = f.dataset.set !== b.dataset.set; });
       form.hidden = false; done.hidden = true; status.textContent = ''; status.className = 'status';
       dlg.showModal();
     });
